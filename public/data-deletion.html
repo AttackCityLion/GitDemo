@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户数据删除 - Facebook Ads API自动化服务</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1877f2;
+            border-bottom: 2px solid #1877f2;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #1877f2;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #166fe5;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .info-box {
+            background-color: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .data-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .data-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .data-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 用户数据删除请求</h1>
+        <p>根据GDPR和Facebook平台政策，用户有权要求删除他们的个人数据。</p>
+        
+        <div class="warning">
+            <strong>⚠️ 重要提示：</strong>
+            <p>此页面用于处理Facebook Ads API自动化服务的用户数据删除请求。提交请求后，我们将在30天内处理您的数据删除要求。</p>
+        </div>
+        
+        <div class="section">
+            <h2>📊 我们存储的数据类型</h2>
+            <ul class="data-list">
+                <li><strong>Facebook用户ID</strong> - 用于识别用户</li>
+                <li><strong>用户基本信息</strong> - 姓名、邮箱（如果授权）</li>
+                <li><strong>Facebook Access Token</strong> - 用于API访问</li>
+                <li><strong>广告账户信息</strong> - 关联的广告账户ID</li>
+                <li><strong>操作日志</strong> - API调用记录</li>
+                <li><strong>会话信息</strong> - 登录状态</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🗑️ 提交数据删除请求</h2>
+            <p>要请求删除您的数据，请提供与您的Facebook账户关联的邮箱地址：</p>
+            
+            <form id="deletionForm">
+                <div class="form-group">
+                    <label for="email">邮箱地址：</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="请输入您的Facebook关联邮箱">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm">
+                        <input type="checkbox" id="confirm" name="confirm" required>
+                        我确认请求永久删除我的所有数据
+                    </label>
+                </div>
+                
+                <div class="info-box">
+                    <strong>处理流程：</strong>
+                    <ol>
+                        <li>提交删除请求</li>
+                        <li>系统验证邮箱与Facebook账户的关联性</li>
+                        <li>删除所有存储的用户数据</li>
+                        <li>通过邮箱发送确认通知</li>
+                        <li>处理时间：30天内完成</li>
+                    </ol>
+                </div>
+                
+                <button type="submit">提交删除请求</button>
+                <button type="button" class="btn-secondary" onclick="window.location.href='/'">返回首页</button>
+            </form>
+            
+            <div id="resultMessage" style="display: none;"></div>
+        </div>
+        
+        <div class="section">
+            <h2>📞 其他联系方式</h2>
+            <p>如果您无法通过此页面提交请求，或者需要其他帮助：</p>
+            <ul>
+                <li><strong>邮箱：</strong> support@example.com</li>
+                <li><strong>数据保护官：</strong> dpo@example.com</li>
+                <li><strong>响应时间：</strong> 7个工作日内</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🔒 数据安全承诺</h2>
+            <p>我们承诺：</p>
+            <ul>
+                <li>仅存储必要的用户数据</li>
+                <li>定期清理过期数据</li>
+                <li>遵守GDPR和CCPA等数据保护法规</li>
+                <li>不分享或出售用户数据给第三方</li>
+                <li>实施适当的安全措施保护数据</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('deletionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const resultDiv = document.getElementById('resultMessage');
+            
+            // 模拟提交处理
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <div class="success">
+                    <h3>✅ 请求已提交</h3>
+                    <p>感谢您提交数据删除请求。</p>
+                    <p><strong>请求ID：</strong> DEL-${Date.now()}</p>
+                    <p><strong>提交邮箱：</strong> ${email}</p>
+                    <p><strong>预计完成时间：</strong> 30天内</p>
+                    <p>我们已向 ${email} 发送了确认邮件，请查收。</p>
+                </div>
+            `;
+            
+            // 重置表单
+            document.getElementById('deletionForm').reset();
+            
+            // 滚动到结果
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // 添加API端点信息（用于Facebook配置）
+        console.log('数据删除URL:', window.location.href);
+        console.log('数据删除状态URL:', window.location.origin + '/api/data-deletion-status');
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "facebook-ads-automation-simple",
+  "version": "1.0.0",
+  "description": "Facebook Ads API自动化服务 - 简化版",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node test/test-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "dotenv": "^16.0.0",
+    "cors": "^2.8.5",
+    "express-session": "^1.17.3",
+    "body-parser": "^1.20.2",
+    "morgan": "^1.10.0",
+    "helmet": "^7.0.0",
+    "winston": "^3.11.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
