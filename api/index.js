@@ -150,14 +150,21 @@ try {
   }
 
   try {
-    dashboardRoutes = require('../routes/dashboard');
-    console.log('✅ 仪表板路由导入成功');
+    dashboardRoutes = require('../routes/dashboard-vercel');
+    console.log('✅ Vercel仪表板路由导入成功');
   } catch (error) {
-    console.error('❌ 仪表板路由导入失败:', error);
-    dashboardRoutes = require('express').Router();
-    dashboardRoutes.get('/', (req, res) => {
-      res.status(200).json({ message: '仪表板路由（回退模式）' });
-    });
+    console.error('❌ Vercel仪表板路由导入失败:', error);
+    try {
+      // 尝试导入原始仪表板路由
+      dashboardRoutes = require('../routes/dashboard');
+      console.log('✅ 原始仪表板路由导入成功');
+    } catch (error2) {
+      console.error('❌ 所有仪表板路由导入失败:', error2);
+      dashboardRoutes = require('express').Router();
+      dashboardRoutes.get('/', (req, res) => {
+        res.status(200).json({ message: '仪表板路由（回退模式）' });
+      });
+    }
   }
 
   // 注册路由
