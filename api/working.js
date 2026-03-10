@@ -113,74 +113,74 @@ module.exports = async (req, res) => {
     return res.status(400).send('缺少code参数');
   }
   
-  // 扑克游戏广告图片数据
+  // 扑克游戏广告图片数据 - 使用可靠的图片源
   const pokerAdImages = [
     {
       id: 1,
-      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d61?w=1200&h=628&fit=crop&crop=faces",
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d61?w=800&h=418&fit=crop&crop=faces&auto=format",
       alt: "扑克桌场景，筹码飞舞",
       title: "READY TO GO ALL IN",
       description: "戏剧性扑克桌场景，专业玩家表情紧张"
     },
     {
       id: 2,
-      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd55?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd55?w=800&h=418&fit=crop&auto=format",
       alt: "德州扑克火焰效果",
       title: "FEEL THE RUSH",
       description: "德州扑克桌带火焰效果，玩家全押"
     },
     {
       id: 3,
-      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d62?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d62?w=800&h=418&fit=crop&auto=format",
       alt: "皇家扑克锦标赛",
       title: "BORN TO BLUFF",
       description: "皇家扑克锦标赛场景，金冠漂浮"
     },
     {
       id: 4,
-      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd56?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd56?w=800&h=418&fit=crop&auto=format",
       alt: "维加斯扑克之夜",
       title: "POKER NIGHT WILD",
       description: "维加斯赌场夜景，手机爆炸效果"
     },
     {
       id: 5,
-      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d63?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d63?w=800&h=418&fit=crop&auto=format",
       alt: "扑克老虎机",
       title: "JACKPOT ALERT",
       description: "扑克主题老虎机，金钱变换动画"
     },
     {
       id: 6,
-      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd57?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd57?w=800&h=418&fit=crop&auto=format",
       alt: "从零到英雄",
       title: "ZERO TO HERO",
       description: "英雄旅程可视化，火箭升空隐喻"
     },
     {
       id: 7,
-      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d64?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d64?w=800&h=418&fit=crop&auto=format",
       alt: "德州牛仔扑克",
       title: "HOWDY PARTNER",
       description: "德州西部沙龙场景，牛仔帽"
     },
     {
       id: 8,
-      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd58?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd58?w=800&h=418&fit=crop&auto=format",
       alt: "闪电快速扑克",
       title: "LIGHTNING FAST",
       description: "闪电速度扑克动作，运动模糊效果"
     },
     {
       id: 9,
-      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d65?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d65?w=800&h=418&fit=crop&auto=format",
       alt: "金钱说话扑克",
       title: "MONEY TALKS",
       description: "钱说话气泡，美国各州玩家连接"
     },
     {
       id: 10,
-      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd59?w=1200&h=628&fit=crop",
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd59?w=800&h=418&fit=crop&auto=format",
       alt: "星星诞生扑克",
       title: "STARS ARE BORN",
       description: "星空扑克桌星座，VIP计划可视化"
@@ -205,10 +205,10 @@ module.exports = async (req, res) => {
   function generateImageGallery() {
     return pokerAdImages.map(image => `
       <div class="image-item" style="margin: 15px 0; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white;">
-        <div style="position: relative; height: 200px; overflow: hidden;">
+        <div style="position: relative; height: 200px; overflow: hidden; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
           <img src="${image.url}" alt="${image.alt}" 
-               style="width: 100%; height: 100%; object-fit: cover;"
-               onerror="this.src='https://via.placeholder.com/1200x628/1877F2/FFFFFF?text=Poker+Ad+${image.id}'">
+               style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9;"
+               onerror="this.style.display='none'; this.parentElement.innerHTML = '<div style=\\'display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 24px;\\'>🎲 广告 ${image.id}</div>'">
           <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
             广告 ${image.id}
           </div>
