@@ -21,6 +21,23 @@ app.get('/health', (req, res) => {
   });
 });
 
+// /simple 端点
+app.get('/simple', (req, res) => {
+  res.json({
+    message: '这是一个简单的端点',
+    service: 'Facebook Ads API (简单模式)',
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development',
+    version: '1.0.0',
+    endpoints: {
+      health: '/health',
+      home: '/',
+      test: '/test',
+      facebook_auth: '/auth/facebook'
+    }
+  });
+});
+
 // 首页
 app.get('/', (req, res) => {
   res.send(`
@@ -46,6 +63,7 @@ app.get('/', (req, res) => {
       <h3>可用功能:</h3>
       <ul>
         <li><a href="/health" class="button">健康检查</a></li>
+        <li><a href="/simple" class="button">简单端点</a></li>
         <li><a href="/test" class="button">测试端点</a></li>
         ${process.env.FACEBOOK_APP_ID ? '<li><a href="/auth/facebook" class="button">Facebook登录</a></li>' : ''}
       </ul>

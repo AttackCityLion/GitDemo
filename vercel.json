@@ -2,6 +2,10 @@
   "version": 2,
   "builds": [
     {
+      "src": "api/working.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "api/index.js",
       "use": "@vercel/node"
     },
@@ -16,6 +20,10 @@
   ],
   "routes": [
     {
+      "src": "/working",
+      "dest": "api/working.js"
+    },
+    {
       "src": "/test",
       "dest": "api/test.js"
     },
@@ -25,11 +33,19 @@
     },
     {
       "src": "/health",
-      "dest": "api/index.js"
+      "dest": "api/working.js"
+    },
+    {
+      "src": "/auth/facebook",
+      "dest": "api/working.js"
+    },
+    {
+      "src": "/auth/facebook/callback",
+      "dest": "api/working.js"
     },
     {
       "src": "/(.*)",
-      "dest": "api/index.js"
+      "dest": "api/working.js"
     }
   ],
   "env": {
