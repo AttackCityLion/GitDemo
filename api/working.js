@@ -113,6 +113,134 @@ module.exports = async (req, res) => {
     return res.status(400).send('缺少code参数');
   }
   
+  // 扑克游戏广告图片数据
+  const pokerAdImages = [
+    {
+      id: 1,
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d61?w=1200&h=628&fit=crop&crop=faces",
+      alt: "扑克桌场景，筹码飞舞",
+      title: "READY TO GO ALL IN",
+      description: "戏剧性扑克桌场景，专业玩家表情紧张"
+    },
+    {
+      id: 2,
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd55?w=1200&h=628&fit=crop",
+      alt: "德州扑克火焰效果",
+      title: "FEEL THE RUSH",
+      description: "德州扑克桌带火焰效果，玩家全押"
+    },
+    {
+      id: 3,
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d62?w=1200&h=628&fit=crop",
+      alt: "皇家扑克锦标赛",
+      title: "BORN TO BLUFF",
+      description: "皇家扑克锦标赛场景，金冠漂浮"
+    },
+    {
+      id: 4,
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd56?w=1200&h=628&fit=crop",
+      alt: "维加斯扑克之夜",
+      title: "POKER NIGHT WILD",
+      description: "维加斯赌场夜景，手机爆炸效果"
+    },
+    {
+      id: 5,
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d63?w=1200&h=628&fit=crop",
+      alt: "扑克老虎机",
+      title: "JACKPOT ALERT",
+      description: "扑克主题老虎机，金钱变换动画"
+    },
+    {
+      id: 6,
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd57?w=1200&h=628&fit=crop",
+      alt: "从零到英雄",
+      title: "ZERO TO HERO",
+      description: "英雄旅程可视化，火箭升空隐喻"
+    },
+    {
+      id: 7,
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d64?w=1200&h=628&fit=crop",
+      alt: "德州牛仔扑克",
+      title: "HOWDY PARTNER",
+      description: "德州西部沙龙场景，牛仔帽"
+    },
+    {
+      id: 8,
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd58?w=1200&h=628&fit=crop",
+      alt: "闪电快速扑克",
+      title: "LIGHTNING FAST",
+      description: "闪电速度扑克动作，运动模糊效果"
+    },
+    {
+      id: 9,
+      url: "https://images.unsplash.com/photo-1610465299993-e6675c9f9d65?w=1200&h=628&fit=crop",
+      alt: "金钱说话扑克",
+      title: "MONEY TALKS",
+      description: "钱说话气泡，美国各州玩家连接"
+    },
+    {
+      id: 10,
+      url: "https://images.unsplash.com/photo-1610465299996-345d5ad4fd59?w=1200&h=628&fit=crop",
+      alt: "星星诞生扑克",
+      title: "STARS ARE BORN",
+      description: "星空扑克桌星座，VIP计划可视化"
+    }
+  ];
+
+  // 扑克游戏广告文案
+  const pokerAdTexts = [
+    "🎯 READY TO GO ALL IN? Test your poker face in America's most thrilling card game! Join thousands of players competing for massive jackpots. Download now and get $10 FREE chips! 🃏 #PokerPro",
+    "🔥 FEEL THE RUSH! Experience heart-pounding Texas Hold'em action where every hand could make you a millionaire. No boring games here - just pure adrenaline! Download and play FREE! 💰",
+    "👑 BORN TO BLUFF? Prove it in our high-stakes poker tournaments! Compete against real players across the USA. Weekly $50,000 prize pools waiting for YOU! Download & claim your welcome bonus! 🏆",
+    "💥 POKER NIGHT JUST GOT WILD! Forget boring apps - this is Vegas-level excitement in your pocket! Real players, real money prizes, unreal fun. Your next big win is one tap away! 📱",
+    "🎰 JACKPOT ALERT! Turn $1 into $1,000 with our daily poker challenges! Special bonus for new US players: Triple your first deposit! Are you lucky enough to hit the royal flush? 👑",
+    "🚀 FROM ZERO TO HERO! Start with free chips and climb to the top of our leaderboards. Weekly tournaments with cash prizes up to $25,000! The cards are dealt - will you play? 🎯",
+    "🤠 HOWDY, PARTNER! Saddle up for the wildest poker experience this side of Texas! Authentic casino feel, real players, and bonuses that'll make you shout YEEHAW! Free $5 just for joining! 🤩",
+    "⚡ LIGHTNING FAST ACTION! No waiting, no bots - just pure poker adrenaline 24/7. Join the fastest-growing poker community in America. Your seat at the table is waiting! ⏰",
+    "💰 MONEY TALKS, POKER SHOUTS! Can you outsmart players from all 50 states? Daily freerolls with real cash prizes. Download now and get INSTANT access to $15 FREE! 🎲",
+    "🌟 STARS ARE BORN HERE! From beginner to pro, we've got tables for every skill level. Exclusive VIP program with weekly cashback. Your poker journey starts NOW - download FREE! ✨"
+  ];
+
+  // 生成图片画廊HTML
+  function generateImageGallery() {
+    return pokerAdImages.map(image => `
+      <div class="image-item" style="margin: 15px 0; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white;">
+        <div style="position: relative; height: 200px; overflow: hidden;">
+          <img src="${image.url}" alt="${image.alt}" 
+               style="width: 100%; height: 100%; object-fit: cover;"
+               onerror="this.src='https://via.placeholder.com/1200x628/1877F2/FFFFFF?text=Poker+Ad+${image.id}'">
+          <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+            广告 ${image.id}
+          </div>
+        </div>
+        <div style="padding: 15px;">
+          <h4 style="margin: 0 0 5px 0; color: #1877F2;">${image.title}</h4>
+          <p style="margin: 0; font-size: 14px; color: #666;">${image.description}</p>
+          <div style="margin-top: 10px; display: flex; gap: 10px;">
+            <button onclick="copyAdText(${image.id - 1})" style="padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">
+              复制文案
+            </button>
+            <button onclick="previewAd(${image.id})" style="padding: 6px 12px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">
+              预览广告
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // 生成广告文案列表
+  function generateAdTextList() {
+    return pokerAdTexts.map((text, index) => `
+      <li style="margin-bottom: 10px;">
+        <strong>广告 ${index + 1}:</strong> ${text.substring(0, 80)}...
+        <button onclick="copyAdText(${index})" style="margin-left: 10px; padding: 2px 8px; background: #6c757d; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px;">
+          复制
+        </button>
+      </li>
+    `).join('');
+  }
+
   // 默认首页
   const hasFacebookConfig = process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_REDIRECT_URI;
   
@@ -183,7 +311,169 @@ module.exports = async (req, res) => {
     .config-list li:last-child {
       border-bottom: none;
     }
+    
+    /* 图片画廊样式 */
+    .image-gallery {
+      max-height: 600px;
+      overflow-y: auto;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f9f9f9;
+    }
+    
+    .image-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .image-gallery {
+        max-height: 400px;
+      }
+    }
   </style>
+  
+  <script>
+    // 复制广告文案到剪贴板
+    function copyAdText(index) {
+      const adTexts = ${JSON.stringify(pokerAdTexts)};
+      const text = adTexts[index];
+      
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✅ 广告文案已复制到剪贴板！\\n\\n' + text.substring(0, 100) + '...');
+      }).catch(err => {
+        console.error('复制失败:', err);
+        alert('❌ 复制失败，请手动复制文案');
+      });
+    }
+    
+    // 预览广告
+    function previewAd(imageId) {
+      const images = ${JSON.stringify(pokerAdImages)};
+      const image = images.find(img => img.id === imageId);
+      
+      if (image) {
+        const previewWindow = window.open('', '_blank');
+        previewWindow.document.write(\`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>广告预览 - \${image.title}</title>
+            <style>
+              body { 
+                font-family: Arial, sans-serif; 
+                margin: 0; 
+                padding: 20px; 
+                background: #f5f5f5;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+              }
+              .ad-preview {
+                max-width: 1200px;
+                background: white;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+              }
+              .ad-image {
+                width: 100%;
+                height: 400px;
+                object-fit: cover;
+              }
+              .ad-content {
+                padding: 30px;
+              }
+              .ad-title {
+                color: #1877F2;
+                margin: 0 0 15px 0;
+                font-size: 24px;
+              }
+              .ad-description {
+                color: #666;
+                line-height: 1.6;
+                margin-bottom: 20px;
+              }
+              .ad-meta {
+                display: flex;
+                gap: 20px;
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid #eee;
+              }
+              .meta-item {
+                flex: 1;
+                text-align: center;
+                padding: 10px;
+                background: #f8f9fa;
+                border-radius: 6px;
+              }
+              .meta-label {
+                font-size: 12px;
+                color: #888;
+                margin-bottom: 5px;
+              }
+              .meta-value {
+                font-weight: bold;
+                color: #333;
+              }
+            </style>
+          </head>
+          <body>
+            <div class="ad-preview">
+              <img src="\${image.url}" alt="\${image.alt}" class="ad-image">
+              <div class="ad-content">
+                <h2 class="ad-title">\${image.title}</h2>
+                <p class="ad-description">\${image.description}</p>
+                
+                <div class="ad-meta">
+                  <div class="meta-item">
+                    <div class="meta-label">广告ID</div>
+                    <div class="meta-value">#\${image.id}</div>
+                  </div>
+                  <div class="meta-item">
+                    <div class="meta-label">尺寸</div>
+                    <div class="meta-value">1200×628px</div>
+                  </div>
+                  <div class="meta-item">
+                    <div class="meta-label">状态</div>
+                    <div class="meta-value" style="color: #28a745;">就绪</div>
+                  </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                  <button onclick="window.close()" style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                    关闭预览
+                  </button>
+                  <button onclick="location.href='/auth/facebook'" style="padding: 10px 20px; background: #1877F2; color: white; border: none; border-radius: 6px; cursor: pointer; margin-left: 10px;">
+                    开始投放广告
+                  </button>
+                </div>
+              </div>
+            </div>
+          </body>
+          </html>
+        \`);
+      }
+    }
+    
+    // 显示图片加载状态
+    document.addEventListener('DOMContentLoaded', function() {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        img.addEventListener('load', function() {
+          this.style.opacity = '1';
+        });
+        img.addEventListener('error', function() {
+          console.log('图片加载失败:', this.src);
+        });
+      });
+    });
+  </script>
 </head>
 <body>
   <h1>Facebook Ads API自动化服务</h1>
@@ -238,6 +528,27 @@ module.exports = async (req, res) => {
         .map(key => `<li><strong>${key}:</strong> ${key.includes('SECRET') ? '***' + process.env[key].slice(-4) : process.env[key]}</li>`)
         .join('')}
     </ul>
+  </div>
+  
+  <div class="card">
+    <h3>🎲 扑克游戏广告图片展示</h3>
+    <p>自动生成的10张扑克游戏广告图片：</p>
+    
+    <div class="image-gallery">
+      ${generateImageGallery()}
+    </div>
+    
+    <div style="margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 6px;">
+      <h4>📊 广告文案对应关系：</h4>
+      <ol style="margin-left: 20px;">
+        ${generateAdTextList()}
+      </ol>
+    </div>
+    
+    <p style="margin-top: 15px;">
+      <a href="/poker-ads" class="button secondary">查看详细广告数据</a>
+      <a href="/generate-ads" class="button">生成新广告</a>
+    </p>
   </div>
   
   <p><small>这是一个简化版本。完整版本包含数据库、会话管理、广告账户管理等功能。</small></p>

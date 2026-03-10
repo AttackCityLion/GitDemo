@@ -22,7 +22,7 @@ const config = {
     appSecret: process.env.FACEBOOK_APP_SECRET,
     redirectUri: process.env.FACEBOOK_REDIRECT_URI,
     apiVersion: 'v19.0',
-    scopes: (process.env.FACEBOOK_SCOPES || 'ads_management,ads_read,business_management,public_profile,email').split(','),
+    scopes: (process.env.FACEBOOK_SCOPES || 'ads_management,ads_read,business_management,public_profile').split(','),
     
     // API端点
     endpoints: {
